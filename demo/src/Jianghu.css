@@ -1,0 +1,444 @@
+/* ── CSS Variables ── */
+.jianghu-root {
+  --bg: #0a0e14;
+  --surface: rgba(255, 255, 255, 0.08);
+  --surface-strong: rgba(255, 255, 255, 0.13);
+  --border: rgba(255, 255, 255, 0.15);
+  --text: #e8dcc8;
+  --muted: #8a9ab0;
+  --gold: #c8a96e;
+  --gold-dim: #8a7249;
+  --gold-glow: rgba(200, 169, 110, 0.25);
+  --input-bg: rgba(255, 255, 255, 0.07);
+  --input-border: rgba(255, 255, 255, 0.14);
+  --input-focus: rgba(200, 169, 110, 0.5);
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 10%, rgba(40, 60, 120, 0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 45% at 85% 88%, rgba(20, 40, 100, 0.2) 0%, transparent 55%),
+    linear-gradient(160deg, #0d1520 0%, #0a0e14 50%, #0c1422 100%);
+  color: var(--text);
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+}
+
+/* ── Animations ── */
+@keyframes jh-fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes jh-fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes jh-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+@keyframes jh-slideIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Back Button ── */
+.jh-back-btn {
+  position: fixed;
+  top: 20px;
+  left: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--muted);
+  font-size: 13px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.08em;
+  padding: 6px 16px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 100;
+}
+.jh-back-btn:hover {
+  border-color: var(--gold-dim);
+  color: var(--gold);
+  transform: translateX(-2px);
+}
+
+/* ── Primary Button ── */
+.jh-btn-primary {
+  background: transparent;
+  border: 1px solid var(--gold-dim);
+  color: var(--gold);
+  padding: 12px 40px;
+  font-size: 15px;
+  letter-spacing: 0.18em;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: 'Noto Sans TC', sans-serif;
+}
+.jh-btn-primary:hover {
+  background: var(--gold-glow);
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px var(--gold-glow);
+}
+.jh-btn-primary:active {
+  transform: translateY(0);
+}
+
+/* ── Title Screen ── */
+.jh-title-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+  padding: 40px 20px;
+  animation: jh-fadeIn 1.2s ease both;
+}
+.jh-title-deco {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  opacity: 0.8;
+}
+.jh-title-main {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(52px, 10vw, 88px);
+  font-weight: 600;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 8px;
+  text-shadow: 0 0 40px rgba(200, 169, 110, 0.4);
+}
+.jh-title-sub {
+  font-size: 20px;
+  letter-spacing: 0.35em;
+  color: var(--text);
+  opacity: 0.7;
+  margin-bottom: 48px;
+}
+.jh-title-desc {
+  max-width: 400px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--muted);
+  margin-bottom: 48px;
+}
+.jh-title-divider {
+  width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+  margin: 0 auto 48px;
+}
+.jh-title-version {
+  position: fixed;
+  bottom: 20px;
+  font-size: 11px;
+  color: var(--muted);
+  opacity: 0.4;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.1em;
+}
+
+/* ── Sect Selection ── */
+.jh-sect-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 60px 20px;
+  animation: jh-fadeUp 0.7s ease both;
+}
+.jh-sect-title {
+  font-size: 13px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.25em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  opacity: 0.8;
+}
+.jh-sect-heading {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+.jh-sect-desc {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 40px;
+  line-height: 1.7;
+}
+.jh-sect-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 280px));
+  gap: 16px;
+  justify-content: center;
+  width: 100%;
+  max-width: 900px;
+}
+.jh-sect-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 24px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(12px);
+}
+.jh-sect-card:hover {
+  border-color: var(--gold-dim);
+  background: var(--surface-strong);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(200, 169, 110, 0.12);
+}
+.jh-sect-card-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+.jh-sect-card-en {
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.15em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  opacity: 0.7;
+}
+.jh-sect-card-desc {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.jh-sect-card-tag {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: rgba(200, 169, 110, 0.1);
+  border: 1px solid var(--gold-dim);
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+
+/* ── Scene / Playing ── */
+.jh-scene {
+  min-height: 100vh;
+  padding: 80px 20px 40px;
+  display: flex;
+  justify-content: center;
+  animation: jh-fadeIn 0.5s ease both;
+}
+.jh-scene-container {
+  max-width: 720px;
+  width: 100%;
+}
+.jh-scene-location {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  opacity: 0.8;
+}
+.jh-scene-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  margin-bottom: 24px;
+}
+.jh-text-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold-dim);
+  border-radius: 8px;
+  padding: 24px 28px;
+  font-size: 15px;
+  line-height: 2.1;
+  color: var(--text);
+  white-space: pre-wrap;
+  min-height: 160px;
+  margin-bottom: 16px;
+  backdrop-filter: blur(8px);
+  animation: jh-fadeUp 0.5s ease both;
+}
+.jh-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: var(--gold);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: jh-pulse 0.8s ease infinite;
+}
+.jh-flavor-box {
+  background: rgba(200, 169, 110, 0.06);
+  border: 1px solid rgba(200, 169, 110, 0.2);
+  border-radius: 8px;
+  padding: 14px 20px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--gold);
+  margin-bottom: 20px;
+  animation: jh-slideIn 0.4s ease both;
+  opacity: 0.9;
+  font-style: italic;
+}
+.jh-skip-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  opacity: 0.6;
+  padding: 4px 0;
+  margin-bottom: 20px;
+  transition: opacity 0.2s;
+  display: block;
+}
+.jh-skip-btn:hover {
+  opacity: 1;
+  color: var(--gold-dim);
+}
+.jh-choices-label {
+  font-size: 12px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.jh-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.jh-choice-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 18px;
+  text-align: left;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-family: 'Noto Sans TC', sans-serif;
+  animation: jh-slideIn 0.4s ease both;
+}
+.jh-choice-btn:nth-child(1) { animation-delay: 0.05s; }
+.jh-choice-btn:nth-child(2) { animation-delay: 0.1s; }
+.jh-choice-arrow {
+  color: var(--gold-dim);
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+.jh-choice-btn:hover {
+  border-color: var(--gold-dim);
+  background: var(--surface-strong);
+  color: var(--gold);
+  transform: translateX(4px);
+  box-shadow: inset 3px 0 0 var(--gold-dim);
+}
+.jh-choice-btn:hover .jh-choice-arrow {
+  transform: translateX(3px);
+  color: var(--gold);
+}
+.jh-choice-label {
+  flex: 1;
+  font-weight: 500;
+}
+
+/* ── Ending Screen ── */
+.jh-ending {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  animation: jh-fadeIn 1s ease both;
+}
+.jh-ending-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  opacity: 0.7;
+}
+.jh-ending-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 7vw, 56px);
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 12px;
+  text-shadow: 0 0 40px rgba(200, 169, 110, 0.35);
+}
+.jh-ending-subtitle {
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  margin-bottom: 40px;
+}
+.jh-ending-text {
+  max-width: 620px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold-dim);
+  border-radius: 8px;
+  padding: 24px 32px;
+  font-size: 15px;
+  line-height: 2.2;
+  color: var(--text);
+  white-space: pre-wrap;
+  text-align: left;
+  margin-bottom: 40px;
+  animation: jh-fadeUp 0.8s ease 0.3s both;
+}
+.jh-ending-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.jh-btn-secondary {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 10px 28px;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: 'Noto Sans TC', sans-serif;
+}
+.jh-btn-secondary:hover {
+  border-color: var(--border);
+  color: var(--text);
+  background: var(--surface);
+}
